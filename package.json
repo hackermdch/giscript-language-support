@@ -1,0 +1,64 @@
+{
+  "name": "giscript-language",
+  "displayName": "GIScript Language Support",
+  "description": "Complete language support for GIScript including syntax highlighting, formatting, and IntelliSense",
+  "version": "0.0.1",
+  "publisher": "hackermdch",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "giscript",
+        "aliases": [
+          "GIScript",
+          "giscript"
+        ],
+        "extensions": [
+          ".gis"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "giscript",
+        "scopeName": "source.giscript",
+        "path": "./syntaxes/giscript.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[giscript]": {
+        "editor.semanticHighlighting.enabled": true
+      }
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.107.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1"
+  },
+  "dependencies": {
+    "antlr4ng": "^3.0.16"
+  }
+}
